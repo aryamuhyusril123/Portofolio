@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arya Muhamad Yusril — Portofolio | S1 Informatika</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            950: '#030917',
+                            900: '#071426',
+                            800: '#0c213d',
+                            700: '#13315c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Latar belakang gradien laut malam & siang pantai */
+        body {
+            background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 42%, #bae6fd 100%);
+        }
+        .dark body {
+            background: linear-gradient(180deg, #030917 0%, #071426 42%, #041021 75%, #020813 100%);
+        }
+
+        /* Animasi melayang lembut */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+        .animate-float {
+            animation: float 5.5s ease-in-out infinite;
+        }
+
+        /* Animasi ombak laut parallax berlapis */
+        @keyframes waveMove1 {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes waveMove2 {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+        @keyframes waveMove3 {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .wave-track {
+            display: flex;
+            width: 200%;
+            will-change: transform;
+        }
+        .wave-slow { animation: waveMove1 22s linear infinite; }
+        .wave-mid { animation: waveMove2 15s linear infinite; }
+        .wave-fast { animation: waveMove3 11s linear infinite; }
+
+        /* Cahaya bulan berdenyut lembut */
+        @keyframes moonGlow {
+            0%, 100% {
+                box-shadow: 0 0 45px rgba(56, 189, 248, 0.35), 0 0 90px rgba(45, 212, 191, 0.2), inset -12px -10px 24px rgba(14, 165, 233, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 65px rgba(56, 189, 248, 0.5), 0 0 120px rgba(45, 212, 191, 0.3), inset -12px -10px 24px rgba(14, 165, 233, 0.35);
+            }
+        }
+        .moon-orb {
+            animation: moonGlow 6s ease-in-out infinite;
+        }
+
+        /* Pantulan cahaya bulan di air */
+        @keyframes shimmerWater {
+            0%, 100% { opacity: 0.35; transform: scaleX(1); }
+            50% { opacity: 0.65; transform: scaleX(1.08); }
+        }
+        .water-shimmer {
+            animation: shimmerWater 4.5s ease-in-out infinite;
+        }
+
+        /* Scroll reveal: selalu terlihat secara default dan animasi halus saat masuk viewport */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-prepare {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+        .reveal-prepare.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover glow halus pada kartu */
+        .ocean-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .ocean-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px -15px rgba(56, 189, 248, 0.22);
+        }
+        .dark .ocean-card:hover {
+            box-shadow: 0 20px 45px -15px rgba(45, 212, 191, 0.22);
+        }
+
+        /* Animasi Bet / Badge Universitas Mulia (Holographic Sheen & Glow) */
+        @keyframes badgeSheen {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            55%, 100% { transform: translateX(220%) skewX(-20deg); }
+        }
+        @keyframes badgeBorderGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.35), inset 0 0 12px rgba(45, 212, 191, 0.15); }
+            50% { box-shadow: 0 0 28px rgba(45, 212, 191, 0.55), inset 0 0 18px rgba(56, 189, 248, 0.25); }
+        }
+        .univ-badge {
+            position: relative;
+            overflow: hidden;
+            animation: badgeBorderGlow 3.5s ease-in-out infinite;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .univ-badge:hover {
+            transform: translateY(-2px) scale(1.03) rotate(-1deg);
+        }
+        .univ-badge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            animation: badgeSheen 4.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Animasi Lanyard / ID Bet Kartu Profil */
+        @keyframes lanyardSway {
+            0%, 100% { transform: rotate(-1.6deg); }
+            50% { transform: rotate(1.6deg); }
+        }
+        .hanging-sway {
+            transform-origin: top center;
+            animation: lanyardSway 5.8s ease-in-out infinite;
+        }
+        .hanging-sway:hover {
+            animation-play-state: paused;
+        }
+
+        /* 3D Hanging ID Card Flip */
+        .id-card-perspective {
+            perspective: 1200px;
+        }
+        .id-card-inner {
+            position: relative;
+            width: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.75s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+        }
+        .id-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .id-card-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .id-card-back {
+            position: absolute;
+            inset: 0;
+            transform: rotateY(180deg);
+        }
+
+        /* Animasi Lightbox Modal */
+        #lightbox-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #lightbox-modal.open #lightbox-panel {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-500 selection:bg-sky-400/30 selection:text-sky-300 overflow-x-hidden relative min-h-screen">
+
+    <!-- CANVAS LANGIT MALAM, BINTANG, BINTANG JATUH & BIOLUMINESCENCE -->
+    <canvas id="ocean-sky-canvas" class="fixed inset-0 w-full h-full pointer-events-none -z-10"></canvas>
+
+    <!-- BULAN BERSINAR (Malam) / MATAHARI HANGAT (Siang Pantai) -->
+    <div class="fixed top-20 right-6 sm:right-16 lg:right-24 pointer-events-none -z-10 transition-all duration-700">
+        <!-- Mode Malam -->
+        <div class="hidden dark:block relative">
+            <div class="moon-orb w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-slate-100 via-sky-100 to-cyan-200 opacity-90"></div>
+            <div class="water-shimmer w-28 sm:w-44 h-64 bg-gradient-to-b from-sky-300/20 via-teal-300/10 to-transparent rounded-full blur-2xl -ml-4 sm:-ml-8 mt-4"></div>
+        </div>
+        <!-- Mode Siang Pantai -->
+        <div class="block dark:hidden relative">
+            <div class="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-amber-200 via-yellow-300 to-orange-300 shadow-[0_0_60px_rgba(251,191,36,0.65)] opacity-90"></div>
+        </div>
+    </div>
+
+    <!-- NAVIGASI STICKY -->
+    <header id="navbar" class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/80 dark:bg-[#030917]/80 border-b border-sky-200/70 dark:border-sky-500/15 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand Logo SVG + Teks -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <svg class="w-10 h-10 rounded-xl shadow-lg shadow-sky-400/30 ring-1 ring-sky-300/40 dark:ring-teal-300/30 group-hover:scale-105 group-hover:shadow-teal-400/40 transition-all duration-300" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="logoBgGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#0ea5e9"/>
+                                <stop offset="55%" stop-color="#06b6d4"/>
+                                <stop offset="100%" stop-color="#14b8a6"/>
+                            </linearGradient>
+                            <linearGradient id="logoInnerGrad" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#071426"/>
+                                <stop offset="100%" stop-color="#030917"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Bingkai luar gradien -->
+                        <rect width="48" height="48" rx="13" fill="url(#logoBgGrad)"/>
+                        <!-- Bidang dalam gelap agar monogram lebih kontras -->
+                        <rect x="2.5" y="2.5" width="43" height="43" rx="11" fill="url(#logoInnerGrad)"/>
+                        <!-- Aksen bintang kecil di sudut -->
+                        <circle cx="36" cy="11" r="1.6" fill="#7dd3fc"/>
+                        <circle cx="12" cy="12" r="1.1" fill="#5eead4" opacity="0.8"/>
+                        <!-- Monogram AY tajam -->
+                        <text x="24" y="27" text-anchor="middle" fill="#e0f2fe" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="0.5">AY</text>
+                        <!-- Ombak laut berlapis di bawah monogram -->
+                        <path d="M9 34C13.5 30.5 18 37.5 22.5 34C27 30.5 31.5 37.5 39 34" stroke="url(#logoBgGrad)" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M12 39C16 36.5 20 41.5 24 39C28 36.5 32 41.5 36 39" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+                    </svg>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
+                            Arya<span class="text-sky-500 dark:text-teal-400">.</span>
+                        </span>
+                        <span class="text-[10px] font-medium tracking-widest uppercase text-sky-600/80 dark:text-teal-300/80 mt-0.5">
+                            Informatics
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <a href="#tentang" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10 transition-colors">Tentang</a>
+                    <a href="#pengalaman" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10 transition-colors">Pengalaman</a>
+                    <a href="#keahlian" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10 transition-colors">Keahlian</a>
+                    <a href="#proyek" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10 transition-colors">Proyek</a>
+                    <a href="#sertifikasi" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10 transition-colors">Sertifikasi</a>
+                    <a href="#kontak" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Tombol Toggle Tema & Mobile Menu -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" type="button" aria-label="Ganti Tema Laut Malam atau Siang Pantai" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-100/80 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-300/70 dark:border-sky-400/30 hover:bg-sky-200/80 dark:hover:bg-sky-500/25 transition-all">
+                        <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                        <span id="theme-label" class="hidden sm:inline">Laut Malam</span>
+                    </button>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="lg:hidden w-10 h-10 rounded-xl flex items-center justify-center bg-sky-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-sky-200 dark:border-sky-500/20">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-sky-200/60 dark:border-sky-500/15 bg-white/95 dark:bg-[#071426]/95 backdrop-blur-xl">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#tentang" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-500/10 hover:text-sky-500">Tentang & Pendidikan</a>
+                <a href="#pengalaman" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-500/10 hover:text-sky-500">Pengalaman Kerja</a>
+                <a href="#keahlian" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-500/10 hover:text-sky-500">Keahlian</a>
+                <a href="#proyek" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-500/10 hover:text-sky-500">Proyek Pilihan</a>
+                <a href="#sertifikasi" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-500/10 hover:text-sky-500">Sertifikasi</a>
+                <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-500/10 hover:text-sky-500">Kontak</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO SECTION + OMBAK LAUT BERLAPIS -->
+        <section id="beranda" class="relative pt-14 sm:pt-20 lg:pt-24 pb-36 sm:pb-44 overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Kolom Teks -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-700 dark:text-sky-300 text-xs sm:text-sm font-medium backdrop-blur-sm">
+                            <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                            Terbuka untuk Kolaborasi, Magang & Proyek IT
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight text-slate-900 dark:text-white">
+                            Halo, saya <br class="hidden sm:block">
+                            <span class="bg-gradient-to-r from-sky-500 via-cyan-400 to-teal-300 bg-clip-text text-transparent">
+                                Arya Muhamad Yusril
+                            </span>
+                        </h1>
+
+                        <!-- Animasi Bet / Badge Universitas Mulia -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+                            <span class="univ-badge inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-gradient-to-r from-sky-500/20 via-cyan-500/15 to-teal-400/20 border border-sky-400/50 dark:border-teal-300/45 text-sky-900 dark:text-white text-xs sm:text-sm font-display font-bold tracking-wide backdrop-blur-md">
+                                <span class="w-2 h-2 rounded-full bg-sky-400 dark:bg-teal-300 animate-pulse"></span>
+                                UNIVERSITAS MULIA • S1 INFORMATIKA
+                            </span>
+                        </div>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Mahasiswa Informatika yang berfokus pada <strong class="text-slate-900 dark:text-white">Dukungan Teknis IT</strong>, <strong class="text-slate-900 dark:text-white">Pengembangan Web</strong>, dan <strong class="text-slate-900 dark:text-white">Operasional &amp; Pelayanan Pelanggan</strong>.
+                        </p>
+
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                            <a href="#proyek" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-teal-400 text-ocean-950 font-bold text-sm shadow-lg shadow-sky-400/25 hover:shadow-teal-400/40 hover:-translate-y-0.5 transition-all">
+                                <i class="fa-solid fa-layer-group"></i> Lihat Proyek
+                            </a>
+                            <a href="#kontak" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/80 dark:bg-ocean-900/70 text-slate-800 dark:text-white border border-sky-300/60 dark:border-sky-400/30 font-semibold text-sm hover:border-teal-400 transition-all">
+                                <i class="fa-solid fa-paper-plane text-teal-400"></i> Hubungi Saya
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Hanging ID Card 3D (Klik untuk Putar Depan / Belakang) -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="hanging-sway relative w-full max-w-[300px] sm:max-w-[320px] flex flex-col items-center">
+                            <!-- Tali Lanyard + Klip Logam -->
+                            <div class="flex flex-col items-center pointer-events-none select-none z-20 -mb-3">
+                                <div class="w-4 h-12 bg-gradient-to-b from-slate-900 via-sky-900 to-teal-700 border-x border-white/15 shadow-md"></div>
+                                <div class="w-6 h-5 -mt-1 rounded-b-lg bg-gradient-to-b from-slate-200 via-slate-400 to-slate-600 shadow-md border border-white/50 flex items-center justify-center">
+                                    <div class="w-2.5 h-2 rounded-full bg-slate-900/70"></div>
+                                </div>
+                                <div class="w-10 h-2.5 -mt-0.5 rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-teal-400 shadow-md"></div>
+                            </div>
+
+                            <!-- Cahaya Glow di Belakang Kartu -->
+                            <div class="absolute top-16 inset-x-3 bottom-4 bg-gradient-to-tr from-sky-400/30 via-cyan-400/20 to-teal-400/30 rounded-3xl blur-2xl pointer-events-none"></div>
+
+                            <!-- Wadah 3D Flip Card -->
+                            <div class="id-card-perspective relative w-full">
+                                <div id="hanging-id-card" class="id-card-inner" role="button" tabindex="0" aria-label="Klik kartu untuk memutar ke sisi depan atau belakang">
+                                    <!-- SISI DEPAN -->
+                                    <div class="id-card-face relative rounded-[26px] bg-gradient-to-b from-slate-900 via-[#071426] to-[#030917] text-white border border-sky-400/35 p-6 shadow-2xl overflow-hidden">
+                                        <!-- Lubang Slot Lanyard -->
+                                        <div class="w-14 h-2.5 mx-auto mb-5 rounded-full bg-slate-950/90 border border-white/15 shadow-inner"></div>
+
+                                        <!-- Header Kartu -->
+                                        <div class="flex items-center justify-between mb-5">
+                                            <div>
+                                                <p class="font-display font-extrabold text-sm tracking-tight text-white">um<span class="text-teal-400">.</span></p>
+                                                <p class="text-[9px] uppercase tracking-[0.2em] text-sky-300/80 font-semibold">Universitas Mulia</p>
+                                            </div>
+                                            <span class="text-[9px] font-mono text-slate-400 tracking-wider">ID: 2511004</span>
+                                        </div>
+
+                                        <!-- Foto Profil -->
+                                        <div class="flex flex-col items-center text-center">
+                                            <div class="relative w-28 h-28 rounded-2xl overflow-hidden shadow-xl shadow-sky-500/25 ring-2 ring-sky-400/50 mb-4">
+                                                <img id="profile-photo-img" src="1.jpg" data-base="1" data-ext-index="0" alt="Foto Profil Arya Muhamad Yusril" onerror="handleLocalImgFallback(this, 'profile')" class="w-full h-full object-cover object-top">
+                                                <svg id="profile-photo-fallback" class="hidden w-full h-full" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Profil Arya Muhamad Yusril">
+                                                    <defs>
+                                                        <linearGradient id="avatarBg" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+                                                            <stop offset="0%" stop-color="#0ea5e9"/>
+                                                            <stop offset="55%" stop-color="#0284c7"/>
+                                                            <stop offset="100%" stop-color="#14b8a6"/>
+                                                        </linearGradient>
+                                                    </defs>
+                                                    <rect width="96" height="96" rx="22" fill="url(#avatarBg)"/>
+                                                    <circle cx="48" cy="36" r="15" fill="#e0f2fe" fill-opacity="0.95"/>
+                                                    <path d="M22 79C22 63.536 33.64 52 48 52C62.36 52 74 63.536 74 79V84H22V79Z" fill="#e0f2fe" fill-opacity="0.95"/>
+                                                    <path d="M12 72C24 66 36 78 48 72C60 66 72 78 84 72V96H12V72Z" fill="#030917" fill-opacity="0.45"/>
+                                                </svg>
+                                            </div>
+
+                                            <h2 class="font-display font-extrabold text-xl tracking-tight text-white">Arya Muhamad Yusril</h2>
+                                            <p class="text-xs font-semibold text-teal-300 mt-1">Mahasiswa S1 Informatika</p>
+                                            <p class="text-[11px] text-slate-400 mt-0.5">Balikpapan, Kalimantan Timur</p>
+                                        </div>
+
+                                        <div class="w-full h-px bg-gradient-to-r from-transparent via-sky-400/35 to-transparent my-5"></div>
+
+                                        <!-- Footer Sisi Depan -->
+                                        <div class="flex items-end justify-between">
+                                            <div>
+                                                <p class="font-display font-bold text-base leading-none text-white">Informatika</p>
+                                                <p class="text-[9px] uppercase tracking-[0.2em] text-sky-400/90 mt-1">Faculty of Computer Science</p>
+                                            </div>
+                                            <span class="inline-flex items-center gap-1 text-[10px] text-slate-400">
+                                                <i class="fa-solid fa-rotate text-teal-400"></i> Klik
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- SISI BELAKANG -->
+                                    <div class="id-card-face id-card-back rounded-[26px] bg-gradient-to-b from-slate-900 via-[#071426] to-[#030917] text-white border border-teal-400/40 p-6 shadow-2xl flex flex-col justify-between overflow-hidden">
+                                        <div>
+                                            <!-- Lubang Slot Lanyard -->
+                                            <div class="w-14 h-2.5 mx-auto mb-5 rounded-full bg-slate-950/90 border border-white/15 shadow-inner"></div>
+
+                                            <!-- Header Belakang -->
+                                            <div class="flex items-center justify-between mb-4">
+                                                <span class="font-display font-extrabold text-sm text-white">um<span class="text-teal-400">.</span></span>
+                                                <span class="text-[9px] uppercase tracking-[0.18em] text-teal-300/80 font-semibold">Student Credential</span>
+                                            </div>
+
+                                            <!-- QR Code GitHub (Bisa di-scan & diklik langsung) -->
+                                            <a href="https://github.com/aryamuhyusril123" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Buka GitHub aryamuhyusril123" class="group block w-28 h-28 mx-auto my-3 p-2 rounded-2xl bg-white shadow-lg flex items-center justify-center hover:scale-105 transition-transform duration-300">
+                                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=030917&bgcolor=ffffff&data=https://github.com/aryamuhyusril123" alt="QR Code GitHub Arya Muhamad Yusril" class="w-full h-full object-contain rounded-lg" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                                                <svg viewBox="0 0 64 64" class="hidden w-full h-full fill-slate-900" aria-hidden="true">
+                                                    <rect x="2" y="2" width="18" height="18" rx="2"/><rect x="6" y="6" width="10" height="10" fill="white"/><rect x="9" y="9" width="4" height="4"/>
+                                                    <rect x="44" y="2" width="18" height="18" rx="2"/><rect x="48" y="6" width="10" height="10" fill="white"/><rect x="51" y="9" width="4" height="4"/>
+                                                    <rect x="2" y="44" width="18" height="18" rx="2"/><rect x="6" y="48" width="10" height="10" fill="white"/><rect x="9" y="51" width="4" height="4"/>
+                                                    <rect x="26" y="4" width="5" height="5"/><rect x="34" y="4" width="5" height="5"/><rect x="26" y="12" width="10" height="5"/>
+                                                    <rect x="4" y="26" width="6" height="6"/><rect x="14" y="26" width="6" height="10"/><rect x="26" y="24" width="12" height="6"/>
+                                                    <rect x="44" y="26" width="6" height="6"/><rect x="54" y="26" width="6" height="12"/><rect x="26" y="34" width="6" height="8"/>
+                                                    <rect x="36" y="34" width="10" height="6"/><rect x="26" y="48" width="8" height="6"/><rect x="40" y="46" width="6" height="6"/>
+                                                    <rect x="50" y="44" width="10" height="6"/><rect x="38" y="56" width="10" height="6"/><rect x="52" y="54" width="8" height="8"/>
+                                                </svg>
+                                            </a>
+                                            <a href="https://github.com/aryamuhyusril123" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="block text-[9px] text-center uppercase tracking-[0.18em] text-teal-300/90 hover:text-white transition-colors">
+                                                <i class="fa-brands fa-github mr-1"></i>Scan / Klik GitHub
+                                            </a>
+                                        </div>
+
+                                        <!-- Ringkasan Info -->
+                                        <div class="space-y-3 mt-4">
+                                            <div class="grid grid-cols-3 gap-2 text-center">
+                                                <div class="p-2 rounded-xl bg-sky-500/10 border border-sky-400/20">
+                                                    <div class="font-display font-bold text-base text-sky-400">7</div>
+                                                    <div class="text-[9px] text-slate-300">Proyek</div>
+                                                </div>
+                                                <div class="p-2 rounded-xl bg-teal-500/10 border border-teal-400/20">
+                                                    <div class="font-display font-bold text-base text-teal-400">4</div>
+                                                    <div class="text-[9px] text-slate-300">Sertif</div>
+                                                </div>
+                                                <div class="p-2 rounded-xl bg-cyan-500/10 border border-cyan-400/20">
+                                                    <div class="font-display font-bold text-base text-cyan-300">2</div>
+                                                    <div class="text-[9px] text-slate-300">Kerja</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="text-[10px] font-mono text-slate-300 space-y-1 pt-2 border-t border-white/10">
+                                                <div class="flex justify-between"><span class="text-slate-500">NIM</span><span>2511004</span></div>
+                                                <div class="flex justify-between"><span class="text-slate-500">STATUS</span><span class="text-teal-300">AKTIF • 2025</span></div>
+                                                <div class="flex justify-between"><span class="text-slate-500">KAMPUS</span><span>UNIVERSITAS MULIA</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MULTI-LAYER SVG WAVES (Ombak Laut Animasi) -->
+            <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
+                <!-- Layer Belakang -->
+                <div class="wave-track wave-slow opacity-30">
+                    <svg class="w-1/2 h-24 sm:h-32 fill-sky-400 dark:fill-sky-500/40" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M0,60 C200,120 400,0 600,60 C800,120 1000,0 1200,60 L1200,120 L0,120 Z"></path>
+                    </svg>
+                    <svg class="w-1/2 h-24 sm:h-32 fill-sky-400 dark:fill-sky-500/40" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M0,60 C200,120 400,0 600,60 C800,120 1000,0 1200,60 L1200,120 L0,120 Z"></path>
+                    </svg>
+                </div>
+                <!-- Layer Tengah -->
+                <div class="wave-track wave-mid absolute bottom-0 left-0 opacity-45">
+                    <svg class="w-1/2 h-20 sm:h-28 fill-cyan-300 dark:fill-teal-500/25" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M0,40 C250,110 350,0 600,50 C850,100 950,10 1200,40 L1200,120 L0,120 Z"></path>
+                    </svg>
+                    <svg class="w-1/2 h-20 sm:h-28 fill-cyan-300 dark:fill-teal-500/25" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M0,40 C250,110 350,0 600,50 C850,100 950,10 1200,40 L1200,120 L0,120 Z"></path>
+                    </svg>
+                </div>
+                <!-- Layer Depan -->
+                <div class="wave-track wave-fast absolute bottom-0 left-0">
+                    <svg class="w-1/2 h-14 sm:h-20 fill-sky-50/90 dark:fill-[#071426]" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M0,70 C150,20 350,110 600,60 C850,10 1050,100 1200,70 L1200,120 L0,120 Z"></path>
+                    </svg>
+                    <svg class="w-1/2 h-14 sm:h-20 fill-sky-50/90 dark:fill-[#071426]" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M0,70 C150,20 350,110 600,60 C850,10 1050,100 1200,70 L1200,120 L0,120 Z"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TENTANG SAYA & PENDIDIKAN -->
+        <section id="tentang" class="py-16 sm:py-24 bg-sky-50/90 dark:bg-[#071426]/90 backdrop-blur-sm border-t border-sky-200/50 dark:border-sky-500/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                    <span class="text-sky-600 dark:text-teal-400 font-semibold text-xs sm:text-sm uppercase tracking-widest">Profil Diri</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Tentang Saya & Pendidikan</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+                    <!-- Tentang Saya -->
+                    <div class="reveal ocean-card lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20 backdrop-blur-md">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-500 dark:text-teal-400 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-user-astronaut text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mb-4">Tentang Saya</h3>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+                            Mahasiswa Informatika yang memiliki kemampuan adaptasi tinggi, disiplin, dan bertanggung jawab dalam menyelesaikan setiap tugas. Memiliki dasar pemahaman di bidang teknologi informasi serta mampu menggunakan Microsoft Office (Word &amp; Excel) untuk kebutuhan administrasi dan pengolahan data sederhana. Terbiasa bekerja secara teliti, mampu mempelajari hal baru dengan cepat, dan dapat bekerja secara individu maupun dalam tim untuk memberikan hasil kerja yang rapi dan tepat waktu.
+                        </p>
+                    </div>
+
+                    <!-- Pendidikan -->
+                    <div class="reveal ocean-card lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20 backdrop-blur-md">
+                        <div class="w-12 h-12 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mb-5">Pendidikan</h3>
+
+                        <div class="space-y-6 relative pl-6 border-l-2 border-sky-400/40">
+                            <!-- Universitas Mulia -->
+                            <div class="relative">
+                                <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-teal-400 border-4 border-white dark:border-[#071426] shadow-md shadow-teal-400/40"></span>
+                                <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">Universitas Mulia, Balikpapan</h4>
+                                <p class="text-sky-600 dark:text-sky-400 font-medium text-sm">S1 Informatika, Fakultas Ilmu Komputer</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">NIM: <strong class="text-slate-700 dark:text-slate-200">2511004</strong> • Agustus 2025 – Sekarang</p>
+                            </div>
+
+                            <!-- SMA Negeri 4 Balikpapan -->
+                            <div class="relative">
+                                <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-sky-400 border-4 border-white dark:border-[#071426]"></span>
+                                <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">SMA Negeri 4 Balikpapan</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Juli 2022 – Juli 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PENGALAMAN KERJA -->
+        <section id="pengalaman" class="py-16 sm:py-24 border-t border-sky-200/50 dark:border-sky-500/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                    <span class="text-sky-600 dark:text-teal-400 font-semibold text-xs sm:text-sm uppercase tracking-widest">Perjalanan Karier</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Pengalaman Kerja</h2>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <div class="relative pl-6 sm:pl-10 border-l-2 border-sky-400/35 space-y-7">
+                        <!-- AK Teknik -->
+                        <div class="reveal ocean-card relative p-6 sm:p-7 rounded-2xl bg-white/85 dark:bg-[#071426]/85 border border-sky-200/80 dark:border-sky-400/20 backdrop-blur-md">
+                            <span class="absolute -left-[33px] sm:-left-[49px] top-7 w-4 h-4 rounded-full bg-teal-400 border-4 border-sky-50 dark:border-ocean-950 shadow-md shadow-teal-400/50"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-semibold">Part-Time (Paruh Waktu)</span>
+                                <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1 text-teal-400"></i>Jul 2025 – Sekarang</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Staff Operasional — AK Teknik</h3>
+                            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-teal-400">
+                                <li>Mendukung penjualan produk dan layanan dengan informasi akurat serta menjaga kepuasan pelanggan.</li>
+                                <li>Membantu perencanaan dan pengaturan acara pameran perdagangan untuk memperluas jaringan pelanggan.</li>
+                                <li>Menyusun laporan rutin mingguan dan bulanan terkait aktivitas penjualan dan pencapaian target kepada manajemen.</li>
+                            </ul>
+                        </div>
+
+                        <!-- ICIPFEST -->
+                        <div class="reveal ocean-card relative p-6 sm:p-7 rounded-2xl bg-white/85 dark:bg-[#071426]/85 border border-sky-200/80 dark:border-sky-400/20 backdrop-blur-md">
+                            <span class="absolute -left-[33px] sm:-left-[49px] top-7 w-4 h-4 rounded-full bg-sky-400 border-4 border-sky-50 dark:border-ocean-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-semibold">Freelance (Pekerja Lepas)</span>
+                                <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1 text-teal-400"></i>Jul 2026 – Agu 2026</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Customer Service Advisor — ICIPFEST</h3>
+                            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-teal-400">
+                                <li>Mengelola kelancaran operasional harian stan penjualan, memastikan kesiapan area kerja, ketersediaan stok, serta kebersihan penyajian.</li>
+                                <li>Melayani pengunjung dengan ramah, memproses pesanan dan transaksi pembayaran secara akurat termasuk saat jam sibuk (<em>peak hours</em>).</li>
+                                <li>Berkolaborasi dengan tim dalam logistik lapangan serta menangani kendala teknis dan keluhan pelanggan secara sigap.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KEAHLIAN -->
+        <section id="keahlian" class="py-16 sm:py-24 bg-sky-50/90 dark:bg-[#071426]/90 backdrop-blur-sm border-t border-sky-200/50 dark:border-sky-500/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                    <span class="text-sky-600 dark:text-teal-400 font-semibold text-xs sm:text-sm uppercase tracking-widest">Kompetensi</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Keahlian Utama</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="reveal ocean-card p-6 sm:p-7 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 dark:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-file-lines"></i></div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Perkantoran &amp; Administrasi</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-100/70 dark:bg-sky-500/10 text-sky-800 dark:text-sky-200 border border-sky-200 dark:border-sky-400/20">Microsoft Office (Word &amp; Excel)</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-100/70 dark:bg-sky-500/10 text-sky-800 dark:text-sky-200 border border-sky-200 dark:border-sky-400/20">Administrasi Umum</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-100/70 dark:bg-sky-500/10 text-sky-800 dark:text-sky-200 border border-sky-200 dark:border-sky-400/20">Laporan Penjualan Rutin</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal ocean-card p-6 sm:p-7 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center"><i class="fa-solid fa-headset"></i></div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Pelayanan &amp; Operasional</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-100/70 dark:bg-teal-500/10 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-400/20">Customer Service</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-100/70 dark:bg-teal-500/10 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-400/20">Manajemen Acara/Pameran</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-100/70 dark:bg-teal-500/10 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-400/20">Komunikasi &amp; Kerja Sama Tim</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-100/70 dark:bg-teal-500/10 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-400/20">Adaptasi Cepat</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal ocean-card p-6 sm:p-7 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-server"></i></div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">IT &amp; Jaringan</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-100/70 dark:bg-cyan-500/10 text-cyan-800 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-400/20">Administrasi Database &amp; Jaringan Komputer</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-100/70 dark:bg-cyan-500/10 text-cyan-800 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-400/20">Dasar Teknologi Informasi</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-100/70 dark:bg-cyan-500/10 text-cyan-800 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-400/20">Analisis Data Berbasis AI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROYEK PILIHAN (Filter Interaktif) -->
+        <section id="proyek" class="py-16 sm:py-24 border-t border-sky-200/50 dark:border-sky-500/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-sky-600 dark:text-teal-400 font-semibold text-xs sm:text-sm uppercase tracking-widest">Karya & Eksperimen</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Proyek Pilihan</h2>
+                </div>
+
+                <!-- Tombol Filter Proyek -->
+                <div class="reveal flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
+                    <button type="button" data-proj-filter="all" class="proj-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-sky-500 to-teal-400 text-ocean-950 shadow-md shadow-sky-400/25 transition-all">Semua (7)</button>
+                    <button type="button" data-proj-filter="web" class="proj-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/80 dark:bg-ocean-900/70 text-slate-700 dark:text-slate-300 border border-sky-200 dark:border-sky-500/20 hover:border-teal-400 transition-all">Web & Database (3)</button>
+                    <button type="button" data-proj-filter="network" class="proj-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/80 dark:bg-ocean-900/70 text-slate-700 dark:text-slate-300 border border-sky-200 dark:border-sky-500/20 hover:border-teal-400 transition-all">Jaringan & Python (3)</button>
+                    <button type="button" data-proj-filter="design" class="proj-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/80 dark:bg-ocean-900/70 text-slate-700 dark:text-slate-300 border border-sky-200 dark:border-sky-500/20 hover:border-teal-400 transition-all">Desain & Kreatif (1)</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Proyek 1 -->
+                    <div class="proj-card reveal ocean-card p-6 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20 flex flex-col justify-between" data-category="web">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-500 dark:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-soap text-lg"></i></div>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-300">Web & Database</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">Sistem Manajemen Layanan Laundry</h3>
+                            <p class="text-xs font-medium text-teal-600 dark:text-teal-400 mt-1">Kolaborasi Tim — Laravel</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                Merancang dan membangun aplikasi web operasional laundry bersama tim beranggotakan 4 orang. Fokus pada alur transaksi yang ringkas, struktur data terorganisir, dan antarmuka yang mudah digunakan pelanggan maupun admin.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 2 -->
+                    <div class="proj-card reveal ocean-card p-6 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20 flex flex-col justify-between" data-category="web">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-500 dark:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-store text-lg"></i></div>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-300">Web & Database</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">Portal Katalog UMKM "SNACK GEN Z"</h3>
+                            <p class="text-xs font-medium text-teal-600 dark:text-teal-400 mt-1">PHP, Laravel & Bootstrap</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                Mengembangkan etalase produk digital berbasis web yang responsif untuk mendukung promosi produk makanan ringan, lengkap dengan perancangan skema database dan migrasi data yang terstruktur.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 3 -->
+                    <div class="proj-card reveal ocean-card p-6 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20 flex flex-col justify-between" data-category="web">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-500 dark:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-database text-lg"></i></div>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-300">Web & Database</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">Aplikasi Administrasi Akademik KRS/KHS</h3>
+                            <p class="text-xs font-medium text-teal-600 dark:text-teal-400 mt-1">Laravel & MySQL</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                Membangun sistem CRUD terintegrasi memanfaatkan Eloquent ORM, <em>migrations</em>, dan <em>controller</em> untuk mempermudah pengelolaan data mahasiswa serta distribusi mata kuliah secara efisien.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 4 -->
+                    <div class="proj-card reveal ocean-card p-6 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20 flex flex-col justify-between" data-category="network">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center"><i class="fa-solid fa-hand-sparkles text-lg"></i></div>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-300">Jaringan & Python</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">Aplikasi Interaktif Pelacakan Gestur Tangan</h3>
+                            <p class="text-xs font-medium text-sky-600 dark:text-sky-400 mt-1">Python, OpenCV & MediaPipe</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                Mengembangkan eksperimen <em>computer vision</em> berbasis deteksi tangan <em>real-time</em> yang menerjemahkan variasi gestur menjadi respons efek visual dinamis di layar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 5 -->
+                    <div class="proj-card reveal ocean-card p-6 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20 flex flex-col justify-between" data-category="network">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center"><i class="fa-solid fa-diagram-project text-lg"></i></div>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-300">Jaringan & Python</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">Pemodelan ERD & Dokumentasi Sistem Akademik</h3>
+                            <p class="text-xs font-medium text-sky-600 dark:text-sky-400 mt-1">draw.io</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                Menyusun diagram relasi entitas (<em>Entity Relationship Diagram</em>) secara sistematis untuk memetakan kebutuhan data dan alur hubungan antar tabel pada lingkungan akademik.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 6 -->
+                    <div class="proj-card reveal ocean-card p-6 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20 flex flex-col justify-between" data-category="network">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center"><i class="fa-solid fa-network-wired text-lg"></i></div>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-300">Jaringan & Python</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">Panduan Video Konfigurasi Jaringan MikroTik & WLAN</h3>
+                            <p class="text-xs font-medium text-sky-600 dark:text-sky-400 mt-1">YouTube</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                Memproduksi materi video tutorial langkah demi langkah mengenai pengaturan DNS Server pada MikroTik serta implementasi dasar jaringan nirkabel (WLAN).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 7 -->
+                    <div class="proj-card reveal ocean-card p-6 rounded-2xl bg-white/85 dark:bg-ocean-900/65 border border-sky-200/80 dark:border-sky-400/20 flex flex-col justify-between md:col-span-2 lg:col-span-3" data-category="design">
+                        <div class="flex flex-col md:flex-row md:items-center gap-5">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-palette text-2xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">Karya Desain Visual & Materi Publikasi Digital</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-300">Desain & Kreatif • Canva</span>
+                                </div>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Menghasilkan beragam materi visual seperti poster kegiatan, atribut organisasi (<em>mockup</em>), stiker, dan tata letak publikasi dengan penekanan pada keterbacaan serta konsistensi estetika.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SERTIFIKASI -->
+        <section id="sertifikasi" class="py-16 sm:py-24 bg-sky-50/90 dark:bg-[#071426]/90 backdrop-blur-sm border-t border-sky-200/50 dark:border-sky-500/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-sky-600 dark:text-teal-400 font-semibold text-xs sm:text-sm uppercase tracking-widest">Kredensial</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Sertifikasi</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm">Cisco Networking Academy &amp; Universitas Mulia</p>
+                </div>
+
+                <!-- Filter Sertifikasi -->
+                <div class="reveal flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
+                    <button type="button" data-cert-filter="all" class="cert-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-sky-500 to-teal-400 text-ocean-950 shadow-md shadow-sky-400/25 transition-all">Semua (4)</button>
+                    <button type="button" data-cert-filter="os" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/80 dark:bg-ocean-900/70 text-slate-700 dark:text-slate-300 border border-sky-200 dark:border-sky-500/20 hover:border-teal-400 transition-all">Sistem Operasi (2)</button>
+                    <button type="button" data-cert-filter="hardware" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/80 dark:bg-ocean-900/70 text-slate-700 dark:text-slate-300 border border-sky-200 dark:border-sky-500/20 hover:border-teal-400 transition-all">Hardware (2)</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <div class="cert-card reveal ocean-card group cursor-pointer p-6 rounded-2xl bg-white/85 dark:bg-[#030917]/80 border border-sky-200/80 dark:border-sky-400/20" data-category="os" onclick="openCertLightbox('Operating Systems Basics', 'bbb62b57-aad8-4bfe-8344-5ef2b81b7948', '14 Dec 2026', 'sertif 2')">
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-500 dark:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-terminal"></i></div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-300">Sistem Operasi</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-teal-300 transition-colors">Operating Systems Basics</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Cisco Networking Academy &amp; Universitas Mulia</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2.5"><i class="fa-regular fa-calendar-check text-teal-400 mr-1.5"></i>Selesai: 14 Dec 2026</p>
+                        <div class="mt-3 pt-3 border-t border-sky-200/60 dark:border-sky-500/15 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate max-w-[160px]" title="bbb62b57-aad8-4bfe-8344-5ef2b81b7948">ID: bbb62b57-aad8-4bfe-8344-5ef2b81b7948</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="event.stopPropagation(); openCertLightbox('Operating Systems Basics', 'bbb62b57-aad8-4bfe-8344-5ef2b81b7948', '14 Dec 2026', 'sertif 2')" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-sky-500 to-teal-400 text-ocean-950 text-[11px] font-bold hover:shadow-md transition-all" aria-label="Lihat Sertifikat Operating Systems Basics">
+                                    <i class="fa-solid fa-eye"></i> Lihat Sertifikat
+                                </button>
+                                <button type="button" onclick="event.stopPropagation(); copyText('bbb62b57-aad8-4bfe-8344-5ef2b81b7948', 'Cert ID Operating Systems Basics berhasil disalin!')" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500 text-sky-600 dark:text-sky-300 hover:text-white text-[11px] font-semibold transition-all" aria-label="Salin Cert ID Operating Systems Basics">
+                                    <i class="fa-regular fa-copy"></i> Salin ID
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card reveal ocean-card group cursor-pointer p-6 rounded-2xl bg-white/85 dark:bg-[#030917]/80 border border-sky-200/80 dark:border-sky-400/20" data-category="os" onclick="openCertLightbox('Operating Systems Support', 'db720bdc-5d0f-40d5-9863-d23e621c849d', '14 Dec 2026', 'sertif 1')">
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-500 dark:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-300">Sistem Operasi</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-teal-300 transition-colors">Operating Systems Support</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Cisco Networking Academy &amp; Universitas Mulia</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2.5"><i class="fa-regular fa-calendar-check text-teal-400 mr-1.5"></i>Selesai: 14 Dec 2026</p>
+                        <div class="mt-3 pt-3 border-t border-sky-200/60 dark:border-sky-500/15 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate max-w-[160px]" title="db720bdc-5d0f-40d5-9863-d23e621c849d">ID: db720bdc-5d0f-40d5-9863-d23e621c849d</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="event.stopPropagation(); openCertLightbox('Operating Systems Support', 'db720bdc-5d0f-40d5-9863-d23e621c849d', '14 Dec 2026', 'sertif 1')" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-sky-500 to-teal-400 text-ocean-950 text-[11px] font-bold hover:shadow-md transition-all" aria-label="Lihat Sertifikat Operating Systems Support">
+                                    <i class="fa-solid fa-eye"></i> Lihat Sertifikat
+                                </button>
+                                <button type="button" onclick="event.stopPropagation(); copyText('db720bdc-5d0f-40d5-9863-d23e621c849d', 'Cert ID Operating Systems Support berhasil disalin!')" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500 text-sky-600 dark:text-sky-300 hover:text-white text-[11px] font-semibold transition-all" aria-label="Salin Cert ID Operating Systems Support">
+                                    <i class="fa-regular fa-copy"></i> Salin ID
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card reveal ocean-card group cursor-pointer p-6 rounded-2xl bg-white/85 dark:bg-[#030917]/80 border border-sky-200/80 dark:border-sky-400/20" data-category="hardware" onclick="openCertLightbox('Hardware and Upgrade Support', '4ea4ff72-a024-45fb-837b-342bdd5f5903', '14 Dec 2026', 'sertif 4')">
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center"><i class="fa-solid fa-memory"></i></div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-300">Hardware</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-teal-500 dark:group-hover:text-teal-300 transition-colors">Hardware and Upgrade Support</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Cisco Networking Academy &amp; Universitas Mulia</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2.5"><i class="fa-regular fa-calendar-check text-teal-400 mr-1.5"></i>Selesai: 14 Dec 2026</p>
+                        <div class="mt-3 pt-3 border-t border-sky-200/60 dark:border-sky-500/15 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate max-w-[160px]" title="4ea4ff72-a024-45fb-837b-342bdd5f5903">ID: 4ea4ff72-a024-45fb-837b-342bdd5f5903</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="event.stopPropagation(); openCertLightbox('Hardware and Upgrade Support', '4ea4ff72-a024-45fb-837b-342bdd5f5903', '14 Dec 2026', 'sertif 4')" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-sky-500 to-teal-400 text-ocean-950 text-[11px] font-bold hover:shadow-md transition-all" aria-label="Lihat Sertifikat Hardware and Upgrade Support">
+                                    <i class="fa-solid fa-eye"></i> Lihat Sertifikat
+                                </button>
+                                <button type="button" onclick="event.stopPropagation(); copyText('4ea4ff72-a024-45fb-837b-342bdd5f5903', 'Cert ID Hardware and Upgrade Support berhasil disalin!')" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-500 text-teal-600 dark:text-teal-300 hover:text-white text-[11px] font-semibold transition-all" aria-label="Salin Cert ID Hardware and Upgrade Support">
+                                    <i class="fa-regular fa-copy"></i> Salin ID
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card reveal ocean-card group cursor-pointer p-6 rounded-2xl bg-white/85 dark:bg-[#030917]/80 border border-sky-200/80 dark:border-sky-400/20" data-category="hardware" onclick="openCertLightbox('Computer Hardware Basics', '197a6818-b8f9-400b-bf13-cd7387f908df', '17 Sep 2026', 'sertif 3')">
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center"><i class="fa-solid fa-microchip"></i></div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-300">Hardware</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-teal-500 dark:group-hover:text-teal-300 transition-colors">Computer Hardware Basics</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Cisco Networking Academy &amp; Universitas Mulia</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2.5"><i class="fa-regular fa-calendar-check text-teal-400 mr-1.5"></i>Selesai: 17 Sep 2026</p>
+                        <div class="mt-3 pt-3 border-t border-sky-200/60 dark:border-sky-500/15 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate max-w-[160px]" title="197a6818-b8f9-400b-bf13-cd7387f908df">ID: 197a6818-b8f9-400b-bf13-cd7387f908df</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="event.stopPropagation(); openCertLightbox('Computer Hardware Basics', '197a6818-b8f9-400b-bf13-cd7387f908df', '17 Sep 2026', 'sertif 3')" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-sky-500 to-teal-400 text-ocean-950 text-[11px] font-bold hover:shadow-md transition-all" aria-label="Lihat Sertifikat Computer Hardware Basics">
+                                    <i class="fa-solid fa-eye"></i> Lihat Sertifikat
+                                </button>
+                                <button type="button" onclick="event.stopPropagation(); copyText('197a6818-b8f9-400b-bf13-cd7387f908df', 'Cert ID Computer Hardware Basics berhasil disalin!')" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-500 text-teal-600 dark:text-teal-300 hover:text-white text-[11px] font-semibold transition-all" aria-label="Salin Cert ID Computer Hardware Basics">
+                                    <i class="fa-regular fa-copy"></i> Salin ID
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. KONTAK -->
+        <section id="kontak" class="py-16 sm:py-24 border-t border-sky-200/50 dark:border-sky-500/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                    <span class="text-sky-600 dark:text-teal-400 font-semibold text-xs sm:text-sm uppercase tracking-widest">Hubungi Saya</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Mari Berkolaborasi</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Kartu Kontak Cepat -->
+                    <div class="reveal lg:col-span-5 space-y-4">
+                        <div class="ocean-card p-6 rounded-2xl bg-white/85 dark:bg-[#071426]/85 border border-sky-200/80 dark:border-sky-400/20">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-500 dark:text-sky-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope text-xl"></i></div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</p>
+                                    <p class="font-semibold text-slate-900 dark:text-white break-all mt-0.5">yusrilarya01@gmail.com</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 break-all mt-0.5">arya.muhyusril@gmail.com</p>
+                                    <div class="flex flex-wrap gap-2 mt-3">
+                                        <button type="button" onclick="copyEmail('yusrilarya01@gmail.com')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500 text-sky-600 dark:text-sky-300 hover:text-white text-xs font-semibold transition-all">
+                                            <i class="fa-regular fa-copy"></i> Salin Utama
+                                        </button>
+                                        <button type="button" onclick="copyEmail('arya.muhyusril@gmail.com')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500/10 hover:bg-sky-500 text-sky-600 dark:text-sky-300 hover:text-white text-xs font-semibold transition-all">
+                                            <i class="fa-regular fa-copy"></i> Salin Alternatif
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ocean-card p-6 rounded-2xl bg-white/85 dark:bg-[#071426]/85 border border-sky-200/80 dark:border-sky-400/20">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0"><i class="fa-brands fa-whatsapp text-2xl"></i></div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Telepon / WhatsApp</p>
+                                    <p class="font-semibold text-slate-900 dark:text-white mt-0.5">+62 878-9820-2221</p>
+                                    <a href="https://wa.me/6287898202221" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-300 hover:text-white text-xs font-semibold transition-all">
+                                        <i class="fa-brands fa-whatsapp"></i> Kirim Pesan WA
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ocean-card p-6 rounded-2xl bg-white/85 dark:bg-[#071426]/85 border border-sky-200/80 dark:border-sky-400/20">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-slate-500/15 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0"><i class="fa-brands fa-github text-2xl"></i></div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">GitHub &amp; Lokasi</p>
+                                    <p class="font-semibold text-slate-900 dark:text-white mt-0.5">Balikpapan, Kalimantan Timur</p>
+                                    <a href="https://github.com/aryamuhyusril123" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-500/15 hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-white text-xs font-semibold transition-all">
+                                        <i class="fa-brands fa-github"></i> github.com/aryamuhyusril123
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulir Kontak -->
+                    <div class="reveal lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white/85 dark:bg-[#071426]/85 border border-sky-200/80 dark:border-sky-400/20 backdrop-blur-md">
+                        <form id="contact-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
+                                    <input type="text" id="name" placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl bg-sky-50/70 dark:bg-ocean-900/70 border border-sky-200 dark:border-sky-500/25 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-400/50 text-sm">
+                                    <p id="error-name" class="hidden text-xs text-rose-500 mt-1">Nama wajib diisi.</p>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Alamat Email</label>
+                                    <input type="email" id="email" placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-sky-50/70 dark:bg-ocean-900/70 border border-sky-200 dark:border-sky-500/25 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-400/50 text-sm">
+                                    <p id="error-email" class="hidden text-xs text-rose-500 mt-1">Masukkan email yang valid.</p>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Pesan</label>
+                                <textarea id="message" rows="4" placeholder="Tulis pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl bg-sky-50/70 dark:bg-ocean-900/70 border border-sky-200 dark:border-sky-500/25 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-400/50 text-sm resize-none"></textarea>
+                                <p id="error-message" class="hidden text-xs text-rose-500 mt-1">Pesan minimal 10 karakter.</p>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-teal-400 text-ocean-950 font-bold shadow-lg shadow-sky-400/25 hover:shadow-teal-400/40 hover:-translate-y-0.5 transition-all">
+                                <i class="fa-solid fa-paper-plane text-sm"></i> Kirim Pesan
+                            </button>
+                            <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-lg"></i>
+                                <span>Terima kasih! Pesan Anda telah berhasil terkirim.</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER DENGAN OMBAK LAUT -->
+    <footer class="relative pt-16 overflow-hidden">
+        <div class="wave-track wave-slow absolute top-0 left-0 opacity-35 pointer-events-none">
+            <svg class="w-1/2 h-14 fill-sky-400 dark:fill-sky-500/35" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,50 C250,110 450,0 600,50 C750,100 950,0 1200,50 L1200,120 L0,120 Z"></path>
+            </svg>
+            <svg class="w-1/2 h-14 fill-sky-400 dark:fill-sky-500/35" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,50 C250,110 450,0 600,50 C750,100 950,0 1200,50 L1200,120 L0,120 Z"></path>
+            </svg>
+        </div>
+        <div class="bg-sky-200/60 dark:bg-[#020813]/95 border-t border-sky-300/40 dark:border-sky-500/20 py-8 relative z-10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400">
+                <p>© 2026 <strong class="text-slate-900 dark:text-white">Arya Muhamad Yusril</strong> • Balikpapan, Kalimantan Timur.</p>
+                <a href="#beranda" class="hover:text-sky-600 dark:hover:text-teal-300 transition-colors inline-flex items-center gap-1.5 font-medium">
+                    Kembali ke atas <i class="fa-solid fa-arrow-up text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-3 px-5 py-3.5 rounded-xl bg-ocean-950 dark:bg-white text-white dark:text-ocean-950 shadow-2xl border border-sky-400/30">
+            <i class="fa-solid fa-circle-check text-teal-400 dark:text-emerald-600"></i>
+            <span id="toast-message" class="text-sm font-medium">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL (Pratinjau Sertifikat & Foto Profil) -->
+    <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300" onclick="closeLightboxOnBackdrop(event)">
+        <div id="lightbox-panel" class="relative w-full max-w-3xl rounded-3xl bg-white/95 dark:bg-[#071426]/95 border border-sky-300/40 dark:border-sky-400/30 shadow-2xl overflow-hidden transform scale-95 translate-y-4 opacity-0 transition-all duration-300">
+            <!-- Header Modal -->
+            <div class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-sky-200/70 dark:border-sky-500/20">
+                <div>
+                    <h3 id="lightbox-title" class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">Pratinjau</h3>
+                    <p id="lightbox-subtitle" class="text-xs sm:text-sm text-sky-600 dark:text-teal-300 font-medium mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeLightbox()" aria-label="Tutup pratinjau" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-rose-500 hover:text-white text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <!-- Area Gambar -->
+            <div class="p-4 sm:p-6 bg-sky-50/70 dark:bg-[#030917]/80 flex items-center justify-center max-h-[65vh] overflow-auto">
+                <img id="lightbox-img" alt="Pratinjau Gambar" onerror="if(this.getAttribute('data-base')) handleLightboxImgFallback(this)" class="max-h-[58vh] w-auto rounded-xl shadow-lg border border-sky-200/60 dark:border-sky-500/20 object-contain">
+                <!-- Fallback kartu informasi jika file lokal tidak ditemukan di mode preview -->
+                <div id="lightbox-fallback" class="hidden w-full max-w-md text-center p-6 rounded-2xl bg-white/90 dark:bg-ocean-900/80 border border-sky-300/40 shadow-lg">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-500/15 text-sky-500 dark:text-teal-300 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-certificate text-2xl"></i>
+                    </div>
+                    <h4 id="lightbox-fallback-title" class="font-display font-bold text-lg text-slate-900 dark:text-white"></h4>
+                    <p id="lightbox-fallback-desc" class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div id="lightbox-footer" class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-t border-sky-200/70 dark:border-sky-500/20">
+                <span id="lightbox-cert-id" class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate max-w-full"></span>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button id="lightbox-copy-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-teal-400 text-ocean-950 text-xs font-bold shadow-md hover:shadow-teal-400/30 transition-all">
+                        <i class="fa-regular fa-copy"></i> Salin Cert ID
+                    </button>
+                    <button type="button" onclick="closeLightbox()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-700 transition-all">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        try {
+            // 1. Toggle Tema Malam / Siang Pantai
+            const htmlEl = document.documentElement;
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeLabel = document.getElementById('theme-label');
+
+            function updateThemeUI() {
+                const isDark = htmlEl.classList.contains('dark');
+                themeIcon.className = isDark ? 'fa-solid fa-moon text-sm' : 'fa-solid fa-sun text-sm text-amber-500';
+                themeLabel.textContent = isDark ? 'Laut Malam' : 'Siang Pantai';
+            }
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+            } else {
+                htmlEl.classList.add('dark');
+            }
+            updateThemeUI();
+
+            themeToggle.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+                updateThemeUI();
+            });
+
+            // 2. Canvas Langit Malam (Bintang Berkelip, Bintang Jatuh & Bioluminescence)
+            const canvas = document.getElementById('ocean-sky-canvas');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            let bubbles = [];
+            let shootingStars = [];
+            let fishes = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth || document.documentElement.clientWidth;
+                canvas.height = window.innerHeight || document.documentElement.clientHeight;
+                initParticles();
+            }
+
+            function initParticles() {
+                stars = [];
+                bubbles = [];
+                fishes = [];
+                const starCount = Math.min(110, Math.max(30, Math.floor((canvas.width * canvas.height) / 11000)));
+                for (let i = 0; i < starCount; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height * 0.72,
+                        r: Math.random() * 1.5 + 0.4,
+                        alpha: Math.random() * 0.8 + 0.2,
+                        speed: Math.random() * 0.015 + 0.005,
+                        dir: Math.random() > 0.5 ? 1 : -1
+                    });
+                }
+
+                const bubbleCount = 26;
+                for (let i = 0; i < bubbleCount; i++) {
+                    bubbles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 2.6 + 1,
+                        vy: Math.random() * 0.45 + 0.18,
+                        vx: (Math.random() - 0.5) * 0.25,
+                        alpha: Math.random() * 0.45 + 0.15
+                    });
+                }
+
+                // Inisialisasi ikan-ikan laut yang berenang halus
+                const fishPalettes = {
+                    dark: [
+                        { body: 'rgba(56, 189, 248, 0.55)', fin: 'rgba(45, 212, 191, 0.65)', glow: '#38bdf8' },
+                        { body: 'rgba(45, 212, 191, 0.5)', fin: 'rgba(125, 211, 252, 0.6)', glow: '#2dd4bf' },
+                        { body: 'rgba(129, 140, 248, 0.45)', fin: 'rgba(56, 189, 248, 0.6)', glow: '#818cf8' }
+                    ],
+                    light: [
+                        { body: 'rgba(14, 165, 233, 0.55)', fin: 'rgba(20, 184, 166, 0.65)', glow: 'transparent' },
+                        { body: 'rgba(249, 115, 22, 0.5)', fin: 'rgba(251, 191, 36, 0.65)', glow: 'transparent' },
+                        { body: 'rgba(6, 182, 212, 0.5)', fin: 'rgba(56, 189, 248, 0.6)', glow: 'transparent' }
+                    ]
+                };
+
+                const fishCount = Math.min(9, Math.max(5, Math.floor(canvas.width / 170)));
+                for (let i = 0; i < fishCount; i++) {
+                    const dir = Math.random() > 0.5 ? 1 : -1;
+                    fishes.push({
+                        x: Math.random() * canvas.width,
+                        y: canvas.height * (0.28 + Math.random() * 0.64),
+                        size: Math.random() * 10 + 10,
+                        speed: (Math.random() * 0.45 + 0.35) * dir,
+                        dir: dir,
+                        phase: Math.random() * Math.PI * 2,
+                        waveSpeed: Math.random() * 0.04 + 0.03,
+                        waveAmp: Math.random() * 0.35 + 0.15,
+                        paletteIndex: i % 3
+                    });
+                }
+                fishes.palettes = fishPalettes;
+            }
+
+            function drawFish(f, isDark) {
+                const pal = (isDark ? fishes.palettes.dark : fishes.palettes.light)[f.paletteIndex];
+                const tailSwing = Math.sin(f.phase * 2.2) * (f.size * 0.32);
+
+                ctx.save();
+                ctx.translate(f.x, f.y);
+                if (f.dir < 0) ctx.scale(-1, 1);
+
+                if (isDark) {
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = pal.glow;
+                }
+
+                // Ekor ikan yang melambai
+                ctx.beginPath();
+                ctx.moveTo(-f.size * 0.8, 0);
+                ctx.quadraticCurveTo(-f.size * 1.45, tailSwing - f.size * 0.55, -f.size * 1.75, tailSwing - f.size * 0.42);
+                ctx.quadraticCurveTo(-f.size * 1.35, tailSwing, -f.size * 1.75, tailSwing + f.size * 0.42);
+                ctx.quadraticCurveTo(-f.size * 1.45, tailSwing + f.size * 0.55, -f.size * 0.8, 0);
+                ctx.fillStyle = pal.fin;
+                ctx.fill();
+
+                // Sirip punggung halus
+                ctx.beginPath();
+                ctx.moveTo(-f.size * 0.2, -f.size * 0.32);
+                ctx.quadraticCurveTo(-f.size * 0.55, -f.size * 0.82, -f.size * 0.85, -f.size * 0.25);
+                ctx.fillStyle = pal.fin;
+                ctx.fill();
+
+                // Badan ikan aerodinamis
+                ctx.beginPath();
+                ctx.moveTo(f.size * 1.05, 0);
+                ctx.bezierCurveTo(f.size * 0.55, -f.size * 0.58, -f.size * 0.55, -f.size * 0.48, -f.size * 0.95, 0);
+                ctx.bezierCurveTo(-f.size * 0.55, f.size * 0.48, f.size * 0.55, f.size * 0.58, f.size * 1.05, 0);
+                ctx.fillStyle = pal.body;
+                ctx.fill();
+
+                // Mata ikan kecil berkilau
+                ctx.shadowBlur = 0;
+                ctx.beginPath();
+                ctx.arc(f.size * 0.58, -f.size * 0.09, Math.max(1.1, f.size * 0.09), 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? 'rgba(224, 242, 254, 0.95)' : 'rgba(15, 23, 42, 0.85)';
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function initParticles() {
+                stars = [];
+                bubbles = [];
+                const starCount = Math.min(110, Math.max(30, Math.floor((canvas.width * canvas.height) / 11000)));
+                for (let i = 0; i < starCount; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height * 0.72,
+                        r: Math.random() * 1.5 + 0.4,
+                        alpha: Math.random() * 0.8 + 0.2,
+                        speed: Math.random() * 0.015 + 0.005,
+                        dir: Math.random() > 0.5 ? 1 : -1
+                    });
+                }
+
+                const bubbleCount = 26;
+                for (let i = 0; i < bubbleCount; i++) {
+                    bubbles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 2.6 + 1,
+                        vy: Math.random() * 0.45 + 0.18,
+                        vx: (Math.random() - 0.5) * 0.25,
+                        alpha: Math.random() * 0.45 + 0.15
+                    });
+                }
+            }
+
+            function spawnShootingStar() {
+                if (!htmlEl.classList.contains('dark')) return;
+                shootingStars.push({
+                    x: Math.random() * canvas.width * 0.8,
+                    y: Math.random() * canvas.height * 0.35,
+                    len: Math.random() * 70 + 50,
+                    speed: Math.random() * 7 + 8,
+                    life: 1
+                });
+            }
+
+            setInterval(spawnShootingStar, 4500);
+
+            function animateSky() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const isDark = htmlEl.classList.contains('dark');
+
+                if (isDark) {
+                    stars.forEach(s => {
+                        s.alpha += s.speed * s.dir;
+                        if (s.alpha >= 1 || s.alpha <= 0.15) s.dir *= -1;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(224, 242, 254, ${s.alpha})`;
+                        ctx.fill();
+                    });
+
+                    shootingStars.forEach((ss, idx) => {
+                        ctx.beginPath();
+                        const grad = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.len, ss.y - ss.len * 0.45);
+                        grad.addColorStop(0, `rgba(255, 255, 255, ${ss.life})`);
+                        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                        ctx.strokeStyle = grad;
+                        ctx.lineWidth = 2;
+                        ctx.moveTo(ss.x, ss.y);
+                        ctx.lineTo(ss.x - ss.len, ss.y - ss.len * 0.45);
+                        ctx.stroke();
+
+                        ss.x += ss.speed;
+                        ss.y += ss.speed * 0.45;
+                        ss.life -= 0.025;
+                        if (ss.life <= 0) shootingStars.splice(idx, 1);
+                    });
+                }
+
+                bubbles.forEach(b => {
+                    b.y -= b.vy;
+                    b.x += b.vx;
+                    if (b.y < -10) {
+                        b.y = canvas.height + 10;
+                        b.x = Math.random() * canvas.width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                    ctx.fillStyle = isDark
+                        ? `rgba(45, 212, 191, ${b.alpha})`
+                        : `rgba(14, 165, 233, ${b.alpha * 0.55})`;
+                    ctx.shadowBlur = isDark ? 10 : 0;
+                    ctx.shadowColor = '#2dd4bf';
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                });
+
+                // Animasi berenang ikan-ikan laut
+                fishes.forEach(f => {
+                    f.phase += f.waveSpeed;
+                    f.x += f.speed;
+                    f.y += Math.sin(f.phase) * f.waveAmp;
+
+                    if (f.dir > 0 && f.x > canvas.width + 60) {
+                        f.x = -60;
+                        f.y = canvas.height * (0.28 + Math.random() * 0.64);
+                    } else if (f.dir < 0 && f.x < -60) {
+                        f.x = canvas.width + 60;
+                        f.y = canvas.height * (0.28 + Math.random() * 0.64);
+                    }
+
+                    drawFish(f, isDark);
+                });
+
+                requestAnimationFrame(animateSky);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            window.addEventListener('load', () => {
+                animateSky();
+            });
+            requestAnimationFrame(animateSky);
+
+            // 3. Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const hidden = mobileMenu.classList.toggle('hidden');
+                mobileMenuIcon.className = hidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuIcon.className = 'fa-solid fa-bars text-base';
+                });
+            });
+
+            // 4. Filter Interaktif Proyek & Sertifikasi
+            function setupFilter(btnSelector, cardSelector, attrName) {
+                const btns = document.querySelectorAll(btnSelector);
+                const cards = document.querySelectorAll(cardSelector);
+                const activeClasses = 'bg-gradient-to-r from-sky-500 to-teal-400 text-ocean-950 shadow-md shadow-sky-400/25';
+                const inactiveClasses = 'bg-white/80 dark:bg-ocean-900/70 text-slate-700 dark:text-slate-300 border border-sky-200 dark:border-sky-500/20';
+
+                btns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const filter = btn.getAttribute(attrName);
+                        btns.forEach(b => {
+                            b.className = b.className.replace(activeClasses, inactiveClasses);
+                            if (!b.className.includes('bg-white/80')) {
+                                b.className = `${b.className} ${inactiveClasses}`;
+                            }
+                        });
+                        btn.className = btn.className.replace(inactiveClasses, activeClasses);
+
+                        cards.forEach(card => {
+                            const match = filter === 'all' || card.getAttribute('data-category') === filter;
+                            card.style.display = match ? '' : 'none';
+                        });
+                    });
+                });
+            }
+
+            setupFilter('.proj-filter-btn', '.proj-card', 'data-proj-filter');
+            setupFilter('.cert-filter-btn', '.cert-card', 'data-cert-filter');
+
+            // 5. Salin Teks & Notifikasi Toast
+            let toastTimer;
+            window.showToast = function(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-message').textContent = msg;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                }, 3000);
+            };
+
+            window.copyText = function(value, successMsg) {
+                const ta = document.createElement('textarea');
+                ta.value = value;
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    window.showToast(successMsg || 'Berhasil disalin!');
+                } catch (err) {
+                    window.showToast('Gagal menyalin teks.');
+                }
+                document.body.removeChild(ta);
+            };
+
+            window.copyEmail = function(address = 'yusrilarya01@gmail.com') {
+                window.copyText(address, `Email ${address} berhasil disalin!`);
+            };
+
+            // 5b. Handler Fallback Gambar Lokal (.jpg -> .jpeg -> .png -> fallback) & Lightbox Modal
+            const LOCAL_EXTS = ['.jpg', '.jpeg', '.png'];
+            let activeLightboxCertId = '';
+            let activeLightboxTitle = '';
+
+            window.handleLocalImgFallback = function(imgEl, type) {
+                const base = imgEl.getAttribute('data-base');
+                let idx = parseInt(imgEl.getAttribute('data-ext-index') || '0', 10) + 1;
+                if (idx < LOCAL_EXTS.length) {
+                    imgEl.setAttribute('data-ext-index', String(idx));
+                    imgEl.src = base + LOCAL_EXTS[idx];
+                } else if (type === 'profile') {
+                    imgEl.classList.add('hidden');
+                    const fb = document.getElementById('profile-photo-fallback');
+                    if (fb) fb.classList.remove('hidden');
+                }
+            };
+
+            window.handleLightboxImgFallback = function(imgEl) {
+                const base = imgEl.getAttribute('data-base');
+                if (!base) return;
+                let idx = parseInt(imgEl.getAttribute('data-ext-index') || '0', 10) + 1;
+                if (idx < LOCAL_EXTS.length) {
+                    imgEl.setAttribute('data-ext-index', String(idx));
+                    imgEl.src = base + LOCAL_EXTS[idx];
+                } else {
+                    imgEl.classList.add('hidden');
+                    const fb = document.getElementById('lightbox-fallback');
+                    document.getElementById('lightbox-fallback-title').textContent = activeLightboxTitle || 'Pratinjau Lokal';
+                    document.getElementById('lightbox-fallback-desc').textContent = `Letakkan file "${base}.jpg" (atau .jpeg / .png) satu folder dengan index.html agar gambar asli langsung tampil di sini.`;
+                    fb.classList.remove('hidden');
+                }
+            };
+
+            window.openCertLightbox = function(title, certId, dateStr, baseFile) {
+                const modal = document.getElementById('lightbox-modal');
+                const img = document.getElementById('lightbox-img');
+                const fb = document.getElementById('lightbox-fallback');
+                const copyBtn = document.getElementById('lightbox-copy-btn');
+
+                activeLightboxTitle = title;
+                activeLightboxCertId = certId;
+
+                document.getElementById('lightbox-title').textContent = title;
+                document.getElementById('lightbox-subtitle').textContent = `Cisco Networking Academy & Universitas Mulia • Selesai: ${dateStr}`;
+                document.getElementById('lightbox-cert-id').textContent = `Cert ID: ${certId}`;
+
+                copyBtn.classList.remove('hidden');
+                copyBtn.onclick = () => window.copyText(certId, `Cert ID ${title} berhasil disalin!`);
+
+                fb.classList.add('hidden');
+                img.classList.remove('hidden');
+                img.setAttribute('data-base', baseFile);
+                img.setAttribute('data-ext-index', '0');
+                img.alt = `Sertifikat ${title}`;
+                img.src = baseFile + LOCAL_EXTS[0];
+
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.openProfileLightbox = function() {
+                const modal = document.getElementById('lightbox-modal');
+                const img = document.getElementById('lightbox-img');
+                const fb = document.getElementById('lightbox-fallback');
+                const copyBtn = document.getElementById('lightbox-copy-btn');
+
+                activeLightboxTitle = 'Arya Muhamad Yusril';
+                activeLightboxCertId = '';
+
+                document.getElementById('lightbox-title').textContent = 'Arya Muhamad Yusril';
+                document.getElementById('lightbox-subtitle').textContent = 'Universitas Mulia • S1 Informatika (NIM: 2511004)';
+                document.getElementById('lightbox-cert-id').textContent = 'Foto Profil';
+                copyBtn.classList.add('hidden');
+
+                fb.classList.add('hidden');
+                img.classList.remove('hidden');
+                img.setAttribute('data-base', '1');
+                img.setAttribute('data-ext-index', '0');
+                img.alt = 'Foto Profil Arya Muhamad Yusril';
+                img.src = '1' + LOCAL_EXTS[0];
+
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeLightbox = function() {
+                document.getElementById('lightbox-modal').classList.remove('open');
+                document.body.style.overflow = '';
+            };
+
+            window.closeLightboxOnBackdrop = function(event) {
+                if (event.target.id === 'lightbox-modal') {
+                    window.closeLightbox();
+                }
+            };
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') window.closeLightbox();
+            });
+
+            // 6. Validasi Form Kontak
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const msg = document.getElementById('message').value.trim();
+                const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+                document.getElementById('error-name').classList.toggle('hidden', !!name);
+                document.getElementById('error-email').classList.toggle('hidden', validEmail);
+                document.getElementById('error-message').classList.toggle('hidden', msg.length >= 10);
+
+                if (name && validEmail && msg.length >= 10) {
+                    document.getElementById('form-success').classList.remove('hidden');
+                    e.target.reset();
+                    window.showToast('Pesan berhasil dikirim!');
+                    setTimeout(() => document.getElementById('form-success').classList.add('hidden'), 5000);
+                }
+            });
+
+            // 7. Scroll Reveal Aman (Tidak Menahan Elemen Tersembunyi di Luar Viewport)
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                revealEls.forEach(el => el.classList.add('reveal-prepare'));
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+                revealEls.forEach(el => observer.observe(el));
+
+                // Jaminan tampil penuh setelah jeda singkat bila iframe preview memiliki tinggi dinamis
+                setTimeout(() => {
+                    revealEls.forEach(el => el.classList.add('active'));
+                }, 800);
+            } else {
+                revealEls.forEach(el => el.classList.add('active'));
+            }
+
+            // 8. Hanging ID Card 3D — Klik untuk Putar Depan / Belakang
+            const hangingIdCard = document.getElementById('hanging-id-card');
+            if (hangingIdCard) {
+                const toggleFlip = () => hangingIdCard.classList.toggle('is-flipped');
+                hangingIdCard.addEventListener('click', toggleFlip);
+                hangingIdCard.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleFlip();
+                    }
+                });
+            }
+        } catch (err) {
+            console.error('Terjadi kesalahan pada skrip portofolio:', err);
+        }
+    </script>
+</body>
+</html>
